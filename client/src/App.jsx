@@ -5,14 +5,15 @@ import AttendeeForm from "./components/AttendeeForm";
 import AttendeeList from "./components/AttendeeList";
 import SummaryCards from "./components/SummaryCards";
 import EditAttendee from "./components/EditAttendee";
+import EventList from "./components/EventList";
+import EditEvent from "./components/EditEvent";
 
 function App() {
   const [events, setEvents] = useState([]);
   const [attendees, setAttendees] = useState([]);
-  const [selectedEventId, setSelectedEventId] =
-    useState("");
-  const [selectedAttendee, setSelectedAttendee] =
-    useState(null);
+  const [selectedEventId, setSelectedEventId] = useState("");
+  const [selectedAttendee, setSelectedAttendee] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   const loadEvents = async () => {
     try {
@@ -96,6 +97,13 @@ function App() {
           />
 
         </section>
+        
+        <EventList
+         events={events}
+         attendees={attendees}
+         onEdit={setSelectedEvent}
+         loadEvents={loadEvents}
+        />
 
         <AttendeeList
           attendees={attendees}
@@ -112,6 +120,14 @@ function App() {
           onClose={() =>
             setSelectedAttendee(null)
           }
+        />
+
+        <EditEvent
+          event={selectedEvent}
+          loadEvents={loadEvents}
+          onClose={() =>
+            setSelectedEvent(null)
+         }
         />
 
       </main>

@@ -262,6 +262,115 @@ app.get("/api/attendees", (req, res) => {
   });
 });
 
+app.put("/api/events/:id", (req, res) => {
+  const { id } = req.params;
+
+  const {
+    name,
+    event_type,
+    start_date,
+    end_date,
+    timeline
+  } = req.body;
+
+  const sql = `
+    UPDATE events
+    SET
+      name = ?,
+      event_type = ?,
+      start_date = ?,
+      end_date = ?,
+      timeline = ?
+    WHERE id = ?
+  `;
+
+  db.run(
+    sql,
+    [
+      name,
+      event_type,
+      start_date,
+      end_date,
+      timeline,
+      id
+    ],
+    function (error) {
+      if (error) {
+        return res.status(500).json({
+          error: error.message
+        });
+      }
+
+      if (this.changes === 0) {
+        return res.status(404).json({
+          message: "Event not found."
+        });
+      }
+
+      res.json({
+        message: "Event updated successfully."
+      });
+    }
+  );
+});
+
+app.delete("/api/events/:id", (req, res) => {
+  const { id } = req.params;
+
+  const checkSql = `
+    SELECT COUNT(*) AS attendee_count
+    FROM attendees
+    WHERE event_id = ?
+  `;
+
+  db.get(
+    checkSql,
+    [id],
+    (checkError, result) => {
+      if (checkError) {
+        return res.status(500).json({
+          error: checkError.message
+        });
+      }
+
+      if (result.attendee_count > 0) {
+        return res.status(400).json({
+          message:
+            "Cannot delete an event with registered attendees."
+        });
+      }
+
+      const deleteSql = `
+        DELETE FROM events
+        WHERE id = ?
+      `;
+
+      db.run(
+        deleteSql,
+        [id],
+        function (deleteError) {
+          if (deleteError) {
+            return res.status(500).json({
+              error: deleteError.message
+            });
+          }
+
+          if (this.changes === 0) {
+            return res.status(404).json({
+              message: "Event not found."
+            });
+          }
+
+          res.json({
+            message:
+              "Event deleted successfully."
+          });
+        }
+      );
+    }
+  );
+});
+
 app.listen(PORT, () => {
   console.log(
     `Server running on http://localhost:${PORT}`

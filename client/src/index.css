@@ -315,3 +315,57 @@ th {
     flex-direction: column;
   }
 }
+
+.event-list-section {
+  margin-top: 30px;
+}
+
+.event-list {
+  display: grid;
+  gap: 16px;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: white;
+  padding: 20px;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 2px 8px
+    rgba(0, 0, 0, 0.08);
+}
+
+.event-item h3 {
+  margin-top: 0;
+}
+
+.event-item p {
+  margin: 7px 0;
+}
+
+.event-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+@media (max-width: 700px) {
+
+  .event-item {
+    flex-direction: column;
+  }
+
+  .event-actions {
+    width: 100%;
+  }
+
+  .event-actions button {
+    flex: 1;
+  }
+
+}
