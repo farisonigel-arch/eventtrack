@@ -1,4 +1,5 @@
 import { useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function AttendeeForm({
   events,
@@ -89,7 +90,7 @@ function AttendeeForm({
     };
 
     await fetch(
-      "http://localhost:5000/api/attendees",
+      `${API_URL}/api/attendees`,
       {
         method: "POST",
 

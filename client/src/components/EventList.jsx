@@ -1,3 +1,5 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
 function EventList({
   events,
   attendees,
@@ -15,7 +17,7 @@ function EventList({
     }
 
     const response = await fetch(
-      `http://localhost:5000/api/events/${event.id}`,
+      `${API_URL}/api/events/${event.id}`,
       {
         method: "DELETE"
       }

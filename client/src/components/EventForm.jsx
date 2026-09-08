@@ -1,4 +1,5 @@
 import { useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function EventForm({ loadEvents }) {
   const [formData, setFormData] = useState({
@@ -20,7 +21,7 @@ function EventForm({ loadEvents }) {
     event.preventDefault();
 
     await fetch(
-      "http://localhost:5000/api/events",
+      `${API_URL}/api/events`,
       {
         method: "POST",
 

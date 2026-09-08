@@ -1,3 +1,5 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
 import { useEffect, useState } from "react";
 
 function EditEvent({
@@ -45,7 +47,7 @@ function EditEvent({
     submitEvent.preventDefault();
 
     const response = await fetch(
-      `http://localhost:5000/api/events/${event.id}`,
+      `${API_URL}/api/events/${event.id}`,
       {
         method: "PUT",
 

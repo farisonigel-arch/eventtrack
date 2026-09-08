@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function EditAttendee({
   attendee,
   onClose,
@@ -66,7 +68,7 @@ function EditAttendee({
     };
 
     const response = await fetch(
-      `http://localhost:5000/api/attendees/${attendee.id}`,
+      `${API_URL}/api/attendees/${attendee.id}`,
       {
         method: "PUT",
 

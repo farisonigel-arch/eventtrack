@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 import EventForm from "./components/EventForm";
 import AttendeeForm from "./components/AttendeeForm";
@@ -18,7 +19,7 @@ function App() {
   const loadEvents = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/events"
+        `${API_URL}/api/events`
       );
 
       if (!response.ok) {
@@ -41,7 +42,7 @@ function App() {
   const loadAttendees = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/attendees"
+        `${API_URL}/api/attendees`
       );
 
       if (!response.ok) {
