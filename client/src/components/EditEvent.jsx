@@ -1,35 +1,19 @@
-const API_URL = import.meta.env.VITE_API_URL;
+import { useState } from "react";
 
-import { useEffect, useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function EditEvent({
   event,
   onClose,
   loadEvents
 }) {
-  const [formData, setFormData] = useState({
-    name: "",
-    event_type: "",
-    start_date: "",
-    end_date: "",
-    timeline: ""
-  });
-
-  useEffect(() => {
-    if (event) {
-      setFormData({
-        name: event.name || "",
-        event_type:
-          event.event_type || "",
-        start_date:
-          event.start_date || "",
-        end_date:
-          event.end_date || "",
-        timeline:
-          event.timeline || ""
-      });
-    }
-  }, [event]);
+  const [formData, setFormData] = useState(() => ({
+    name: event?.name || "",
+    event_type: event?.event_type || "",
+    start_date: event?.start_date || "",
+    end_date: event?.end_date || "",
+    timeline: event?.timeline || ""
+  }));
 
   const handleChange = (inputEvent) => {
     const { name, value } =

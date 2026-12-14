@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -7,34 +7,15 @@ function EditAttendee({
   onClose,
   loadAttendees
 }) {
-  const [formData, setFormData] = useState({
-    full_name: "",
-    age_group: "",
-    gender: "",
-    group_name: "",
-    payment_amount: "",
-    payment_status: "Pending",
-    attendance_confirmed: false
-  });
-
-  useEffect(() => {
-    if (attendee) {
-      setFormData({
-        full_name: attendee.full_name || "",
-        age_group: attendee.age_group || "",
-        gender: attendee.gender || "",
-        group_name: attendee.group_name || "",
-        payment_amount:
-          attendee.payment_amount || "",
-        payment_status:
-          attendee.payment_status || "Pending",
-        attendance_confirmed:
-          Boolean(
-            attendee.attendance_confirmed
-          )
-      });
-    }
-  }, [attendee]);
+  const [formData, setFormData] = useState(() => ({
+    full_name: attendee?.full_name || "",
+    age_group: attendee?.age_group || "",
+    gender: attendee?.gender || "",
+    group_name: attendee?.group_name || "",
+    payment_amount: attendee?.payment_amount ?? "",
+    payment_status: attendee?.payment_status || "Pending",
+    attendance_confirmed: Boolean(attendee?.attendance_confirmed)
+  }));
 
   const handleChange = (event) => {
     const {

@@ -63,8 +63,39 @@ function App() {
   };
 
   useEffect(() => {
-    loadEvents();
-    loadAttendees();
+    let isMounted = true;
+
+    fetch(`${API_URL}/api/events`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Unable to load events.");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (isMounted) setEvents(data);
+      })
+      .catch((error) => {
+        console.error("Error loading events:", error);
+      });
+
+    fetch(`${API_URL}/api/attendees`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Unable to load attendees.");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (isMounted) setAttendees(data);
+      })
+      .catch((error) => {
+        console.error("Error loading attendees:", error);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (
@@ -116,6 +147,7 @@ function App() {
         />
 
         <EditAttendee
+          key={selectedAttendee?.id ?? "no-attendee"}
           attendee={selectedAttendee}
           loadAttendees={loadAttendees}
           onClose={() =>
@@ -124,6 +156,7 @@ function App() {
         />
 
         <EditEvent
+          key={selectedEvent?.id ?? "no-event"}
           event={selectedEvent}
           loadEvents={loadEvents}
           onClose={() =>
